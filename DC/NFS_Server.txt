@@ -1,0 +1,25 @@
+->Run on NFS SERVER
+sudo apt update
+sudo apt install nfs-kernel-server -y
+sudo mkdir -p /srv/nfs/share
+sudo chmod 777 /srv/nfs/share
+echo "Distributed file demo" | sudo tee /srv/nfs/share/test.txt
+echo "/srv/nfs/share *(rw,sync,no_subtree_check)" | sudo tee -a /etc/exports
+sudo exportfs -rav
+sudo systemctl restart nfs-kernel-server
+
+
+->Run on NFS CLIENT
+sudo apt install nfs-common -y
+sudo mkdir -p /mnt/nfs
+sudo mount SERVER_IP:/srv/nfs/share /mnt/nfs
+cat /mnt/nfs/test.txt
+
+
+->Commands to Execute:
+Server: sudo exportfs -rav
+Client: sudo mount SERVER_IP:/srv/nfs/share /mnt/nfs
+Client: cat /mnt/nfs/test.txt
+
+->Output:
+Distributed file demo
