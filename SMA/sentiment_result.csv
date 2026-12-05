@@ -1,0 +1,6 @@
+text,sentiment
+I love this product!,Positive
+The service is excellent.,Positive
+This is a terrible experience.,Negative
+The update is very slow.,Neutral
+The workshop start tomorrow,Neutral
